@@ -1,6 +1,7 @@
 # **Getting Started** **(Under Construction)**
 
-The following guide is for setting this project up for development environments.
+The following guide is for setting up a development enviornment in linux (Ubuntu 20.04 specifically) enviornments.
+Ubuntu versions past 20.04 do not have the libcrypto.so.1.1 file that is necessary for mongodb-memory-server-core. If you plan to use another distro/version, you will need to install this manually.
 
 ## Step 1: Dependencies
 You will need the following installed to run this server:
@@ -13,14 +14,7 @@ Clone this repository to your local pc
 `git clone https://github.com/Trenton44/Fastify-Destiny.git`
 
 Navigate to the root folder of the project and run `npm install`
-
-In the root folder, open your terminal, and run the following commands:
-
-`curl https://raw.githubusercontent.com/Bungie-net/api/master/openapi.json > bungie-api/openapi.json`
-
-`curl https://www.bungie.net/Platform/Destiny2/Manifest/ > bungie-api/manifest.json`
-
-this will pull the latest manifest file and openapi spec from bungie.
+Now, run `npm run start`
 
 ## Step 3: HTTPS Certificate
 The Bungie API *requires* an HTTPS connection to connect/authorize with their API. for development purposes, you should be able to run the following command:
@@ -42,9 +36,9 @@ You're gonna need a .env file with the following variables:
 * HTTPS_CERT_PATH= filepath to your .pem cert file, for HTTPS
 
 Additionally, You will need the follwing variables, which will be filled with data from the [Application Portal](https://www.bungie.net/en/Application)
+
+* BUNGIE_API_KEY
+* BUNGIE_CLIENT_ID
+* BUNGIE_CLIENT_SECRET
+
 Refer [here](https://github.com/Bungie-net/api/wiki/Bungie.net-Application-Portal) for more info about the Application Portal options.
-
-* BUNGIE_API_KEY=
-* BUNGIE_CLIENT_ID=
-* BUNGIE_CLIENT_SECRET=
-
