@@ -43,3 +43,19 @@ Additionally, You will need the follwing variables, which will be filled with da
 * BUNGIE_CLIENT_SECRET= The secret key listed in the Application Portal
 
 Refer [here](https://github.com/Bungie-net/api/wiki/Bungie.net-Application-Portal) for more info about the Application Portal options.
+
+To connect to the mongodb server, this application currently uses the [connect-mongo](https://www.npmjs.com/package/connect-mongo) library. 
+By default, session data is encrypted using the following crypto options:
+| crypto options | ENV_VAR | default |
+| ------------- | ------- | ------- |
+| secret | SESSION_STORE_SECRET | No default, this env variable must be user-defined |
+| algorithm | ENCRYPTION_ALG | aes-256-gcm |
+| hashing | ENCRYPTION_HASH | sha512WithRSAEncryption |
+| encodeas | ENCRYPTION_ENCODER | hex |
+| key_size | CRYPTO_KEY_SIZE | 32 |
+| iv_size | CRYTPO_IV_SIZE | 16 |
+| at_size | CRYPTO_AT_SIZE | 16 |        
+
+You may wish to change these for your own production environment. if so, you may change them using the above env variables in your .env file.
+refer [here](https://www.npmjs.com/package/connect-mongo#crypto-related-options) for the options available
+
